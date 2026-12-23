@@ -46,9 +46,7 @@ A level only has meaning together with the distance at which it was measured. In
 
 As part of a project by the [IDU team](https://idu.itmo.ru/en/), a noise impact simulation was developed to analyze anthropogenic effects on urban areas. It began as an addition to the [EcoDonut](https://github.com/DDonnyy/EcoDonut) library, which models pollution in soil and water. The primary goal was to create a resource-efficient method to work with geospatial data and simulate sound propagation.
 
-The main method is now `simulate_noise_grid`. It places receivers ("microphones") on a regular grid and adds up the energy of all the sound that reaches each of them. The output is a geolayer containing polygons with the noise level, the receivers with their exact levels, or both. The acoustic calculations are based on the physical laws of sound wave propagation.
-
-The first method, `simulate_noise`, is still in the library. It lets the wave spread from point sources layer by layer and takes the loudest of the layers instead of the sum of energies. All three noise functions are compared in the [documentation](https://iduclub.github.io/ObjectNat/methods/noise.html).
+The calculation is done by the `simulate_noise_grid` function. It places receivers ("microphones") on a regular grid and adds up the energy of all the sound that reaches each of them. The output is a geolayer containing polygons with the noise level, the receivers with their exact levels, or both. The acoustic calculations are based on the physical laws of sound wave propagation.
 
 ---
 
@@ -134,6 +132,16 @@ Sound passes over the roofs only when the heights of the buildings are given. Wi
 
 *A road and two point sources. Left: without building heights the courtyards are silent. Right: with heights and hard ground the noise reaches them over the roofs.*
 
+### Terrain
+
+If ground heights are given (the `terrain` parameter), sources, receivers and buildings stand on the terrain, and the hills are in the way of the sound like roofs are. A hill that rises above the straight line between the source and the receiver takes away as much as a wall of the same height, by the formula above. This applies to the direct sound, to the reflected sound and to the sound around corners. An even slope or a valley between the source and the receiver takes away almost nothing.
+
+![Sound levels on flat ground and with a hill](https://raw.githubusercontent.com/IDUclub/ObjectNat/assets/noise_grid_terrain_v1.png)
+
+*Left: flat ground. Right: an invented hill 12 m high (contours every 2 m) next to one of the point sources, with a sound shadow behind it.*
+
+The heights must be those of the bare ground, without buildings and trees. Without `terrain` the ground is flat.
+
 ### Ground
 
 Hard ground (asphalt, paving, water) reflects sound, while soft ground (grass, soil) absorbs it:
@@ -162,6 +170,7 @@ The method allows noise impact modeling with consideration for:
 - Distance attenuation;
 - Influence of vegetation;
 - Buildings or other solid objects in the sound path: reflections, bending around corners and the way over roofs;
+- Terrain: hills cast sound shadows;
 - Reflection from the ground;
 - Air temperature and sound frequency;
 - Point, line and polygon sources, each with its own level and frequency.
@@ -184,7 +193,7 @@ This approach is efficient for working with large geospatial datasets and provid
    The source is mirrored in the walls, then its images are mirrored again, up to `reflection_n` times. The reflected sound reaches a receiver if the way meets every wall of the chain and nothing blocks it.
 
 5. **Account for diffraction.**
-   Corners that the source sees at the edge of a building pass the sound on into its shadow. If heights are given, the shortest way over the roofs is found as well.
+   Corners that the source sees at the edge of a building pass the sound on into its shadow. If heights are given, the shortest way over the roofs is found as well, and with terrain, over the hills.
 
 6. **Add up the energies.**
    The energies of all ways are summed at every receiver and converted to decibels. Levels below `target_noise_db` are dropped, and the rest are grouped into bands of `db_sim_step` dB.
@@ -209,7 +218,8 @@ To accelerate the process:
 - Simplify obstacle geometry.
 
 ### Limitations
-- Terrain, wind and temperature gradients are not modelled.
+- Wind and temperature gradients are not modelled.
+- The sound passes over hills but does not bend sideways around them.
 - Ways that are both reflected and bent around a corner in plan are not followed.
 - Every source is described by one frequency, not by a spectrum.
 - The result is suitable for comparing options and finding noisy places, but it does not replace a calculation by a standard such as ISO 9613-2 or CNOSSOS-EU.
@@ -245,6 +255,7 @@ start_p = gpd.GeoDataFrame(geometry=[Point(347262.80, 6648132.41)], crs=32636)
 # - reflection_max_dist: Walls within this distance of the source or receiver reflect (50 meters).
 # - diffraction: Bend sound around the corners of buildings (True).
 # - storeys_column, default_height: Heights of the buildings, for sound over the roofs.
+# - terrain: Ground heights: a GeoTIFF, polygons with heights or an array (None for flat ground).
 # - ground_absorption: 0 for asphalt, 1 for grass, None to leave the ground out.
 # - grid_step: Distance between receivers (2 meters).
 # - output: "zones" for polygons, "receivers" for points with exact levels, "both" for both.
@@ -272,7 +283,7 @@ noise = simulate_noise_grid(
 
 ## Results
 
-Let us consider three simulation scenarios for a noise source with a level of 95 dB, an average frequency of 2000 Hz, and an ambient temperature of 20°C. Building heights and the ground are not taken into account here.
+Let us consider three simulation scenarios for a noise source with a level of 95 dB, an average frequency of 2000 Hz, and an ambient temperature of 20°C. Building heights, terrain and the ground are not taken into account here.
 
 | Scenario 1: Without Trees | Scenario 2: With Trees | Scenario 3: Wall Absorption 0.5 |
 |:---:|:---:|:---:|
