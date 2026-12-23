@@ -285,9 +285,7 @@ noise = simulate_noise_grid(
 
 Let us consider three simulation scenarios for a noise source with a level of 95 dB, an average frequency of 2000 Hz, and an ambient temperature of 20°C. Building heights, terrain and the ground are not taken into account here.
 
-| Scenario 1: Without Trees | Scenario 2: With Trees | Scenario 3: Wall Absorption 0.5 |
-|:---:|:---:|:---:|
-| <img src="https://raw.githubusercontent.com/IDUclub/ObjectNat/assets/noise_wiki_plain_en.gif" width="220" alt="Noise among buildings without trees"> | <img src="https://raw.githubusercontent.com/IDUclub/ObjectNat/assets/noise_wiki_trees_en.gif" width="220" alt="Noise among buildings with trees"> | <img src="https://raw.githubusercontent.com/IDUclub/ObjectNat/assets/noise_wiki_soft_walls_en.gif" width="220" alt="Noise among buildings with trees and absorbing walls"> |
+<img src="https://raw.githubusercontent.com/IDUclub/ObjectNat/assets/noise_wiki_scenarios_en.gif" width="100%" alt="Noise among buildings in three scenarios: without trees, with trees, with trees and wall absorption 0.5">
 
 The front moves at the speed of sound, slowed down for viewing, and takes the shortest way around the buildings. The colour behind it is the level that `simulate_noise_grid` calculates for a steady source; the function itself does not simulate time.
 
