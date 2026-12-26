@@ -10,7 +10,7 @@
 
 - [Noise simulation](https://github.com/IDUclub/ObjectNat/wiki/Noise-simulation): how sound spreads among buildings, the formulas behind the model, and an example with animations.
 
-**See also:** [documentation](https://iduclub.github.io/ObjectNat/) · [example notebooks](https://iduclub.github.io/ObjectNat/methods/examples/index.html) · [questions and bug reports](https://github.com/IDUclub/ObjectNat/issues)
+**See also:** [documentation](https://iduclub.github.io/ObjectNat/), [example notebooks](https://iduclub.github.io/ObjectNat/methods/examples/index.html), [questions and bug reports](https://github.com/IDUclub/ObjectNat/issues)
 
 ---
 
@@ -22,4 +22,4 @@
 
 - [Симуляция шумового распространения](https://github.com/IDUclub/ObjectNat/wiki/Симуляция-шумового-распространения): как звук расходится среди зданий, формулы модели и пример с анимациями.
 
-**Смотрите также:** [документация](https://iduclub.github.io/ObjectNat/ru/) · [примеры в ноутбуках](https://iduclub.github.io/ObjectNat/ru/methods/examples/index.html) · [вопросы и сообщения об ошибках](https://github.com/IDUclub/ObjectNat/issues)
+**Смотрите также:** [документация](https://iduclub.github.io/ObjectNat/ru/), [примеры в ноутбуках](https://iduclub.github.io/ObjectNat/ru/methods/examples/index.html), [вопросы и сообщения об ошибках](https://github.com/IDUclub/ObjectNat/issues)
